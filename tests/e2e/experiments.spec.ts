@@ -115,15 +115,31 @@ test.describe("experiments", () => {
     await expect(page.locator("[data-crowd-canvas]")).toBeVisible();
   });
 
-  test("type motion switches modes from keys and buttons, and resets", async ({ page }) => {
+  test("type motion deals stickers into the name, switches modes and replays", async ({ page }) => {
     await page.goto("/experiments/rohit-type-motion");
     await hydrated(page);
+    await expect(page.getByRole("heading", { level: 1, name: "Rohit Type Motion" })).toBeAttached();
+    await expect(page.getByRole("link", { name: /back to experiments/ })).toHaveAttribute("href", "/experiments");
+    // the loader counts to 100, then every letter becomes live
+    await expect(page.locator(".tm-count")).toHaveText("100", { timeout: 5000 });
+    const glyphs = page.locator(".tm-slot:not(.tm-space) .tm-glyph");
+    await expect(glyphs).toHaveCount(14);
+    // lens: hovering a letter swaps it for a sticker and shows a caption from the résumé
+    await page.waitForTimeout(1600);
+    const r = (await page.locator(".tm-slot").first().boundingBox())!;
+    await page.mouse.move(r.x + r.width / 2, r.y + r.height / 2);
+    await expect(page.locator(".tm-cap.show")).toHaveText(/./, { timeout: 3000 });
     await page.keyboard.press("3");
-    await expect(page.getByRole("button", { name: "3 Scatter" })).toHaveAttribute("aria-pressed", "true");
-    await page.getByRole("button", { name: "2 Wave" }).click();
-    await expect(page.getByRole("application")).toHaveAccessibleName(/wave mode/);
-    await page.getByRole("button", { name: "Reset" }).click();
-    await expect(page.getByRole("button", { name: "1 Lens" })).toHaveAttribute("aria-pressed", "true");
+    await expect(page.getByRole("button", { name: "3 Wave" })).toHaveAttribute("aria-pressed", "true");
+    await page.getByRole("button", { name: "5 Burst" }).click();
+    await expect(page.getByRole("application")).toHaveAccessibleName(/burst mode/);
+    await page.mouse.click(r.x + r.width / 2, r.y + r.height / 2);
+    await expect(page.locator(".tm-burst-item").first()).toBeAttached();
+    await page.getByRole("button", { name: "1 Lens" }).click();
+    await expect(page.locator(".tm-burst-item")).toHaveCount(0);
+    await expect(page.getByRole("button", { name: "Sound off" })).toHaveAttribute("aria-pressed", "false");
+    await page.getByRole("button", { name: "Replay" }).click();
+    await expect(page.locator(".tm-count")).toHaveText("100", { timeout: 5000 });
   });
 
   test("memory board puts a photo in the frame, ejects it and resets", async ({ page }) => {
@@ -175,10 +191,10 @@ test.describe("experiments", () => {
     const page = await ctx.newPage();
     await page.goto("/experiments/rohit-type-motion");
     await page.waitForLoadState("networkidle");
-    const box = page.getByRole("application");
-    await box.hover();
-    await page.mouse.move(400, 300);
-    const transforms = await page.locator("main p[aria-hidden] span").evaluateAll((els) => els.map((e) => (e as HTMLElement).style.transform));
+    await page.mouse.move(5, 300);
+    // no loader: the name is readable at once and letters are not animated
+    await expect(page.locator(".tm-count")).toHaveCSS("opacity", "0");
+    const transforms = await page.locator(".tm-glyph").evaluateAll((els) => els.map((e) => (e as HTMLElement).style.transform));
     expect(transforms.every((t) => t === "")).toBe(true);
     await ctx.close();
   });
