@@ -1,0 +1,60 @@
+# ── dependencies ───────────────────────────────────────────────
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# ── Next.js / build output ─────────────────────────────────────
+/.next/
+/out/
+/build
+*.tsbuildinfo
+next-env.d.ts
+
+# ── environment & secrets (only .env.example is committed) ─────
+.env*
+!.env.example
+*.pem
+*.key
+*.p12
+.vercel
+
+# ── personal documents (contain a phone number; publish only after approval) ──
+/*.pdf
+/Rohit_Singh_Pokhariya_*Resume*.pdf
+/public/resume.pdf
+
+# ── testing & QA artefacts (never public) ──────────────────────
+/coverage
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+/qa/
+*.lcov
+/lighthouse/
+*.lighthouse.json
+*.lighthouse.html
+
+# ── reference material (evidence only, never shipped) ──────────
+/ref-repo*/
+/reference/
+/scratch/
+
+# ── logs, OS & editor files ────────────────────────────────────
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+*.log
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.swp
+*.tmp
