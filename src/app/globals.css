@@ -724,3 +724,83 @@ html.reduce-motion .float-sway {
     animation: none;
   }
 }
+
+/* vending machine: isometric line drawing (theme-aware) */
+.vm {
+  --vm-bg: #f4f1ea;
+  --vm-ink: #1d1d1f;
+  --vm-hi: #d9480f;
+  --vm-dim: #8a867c;
+  /* text-safe dim (AA on the page background) */
+  --vm-dim-text: #6b675e;
+  color: var(--vm-ink);
+}
+.dark .vm {
+  --vm-bg: #121214;
+  --vm-ink: #e9e6df;
+  --vm-hi: #ff8a4c;
+  --vm-dim: #8f8c86;
+  --vm-dim-text: #a3a09a;
+}
+.vm:focus-visible {
+  outline: 2px solid var(--vm-hi);
+  outline-offset: 6px;
+  border-radius: 8px;
+}
+.vm svg {
+  width: min(100%, 440px);
+  height: auto;
+  aspect-ratio: 440 / 700;
+  touch-action: none;
+  fill: none;
+  stroke: var(--vm-ink);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  overflow: visible;
+}
+.vm svg * {
+  vector-effect: non-scaling-stroke;
+}
+.vm .s {
+  fill: var(--vm-bg);
+}
+.vm .hi {
+  stroke: var(--vm-hi);
+}
+.vm .dim {
+  stroke: var(--vm-dim);
+}
+.vm .hit {
+  fill: transparent;
+  stroke: none;
+  pointer-events: all;
+  cursor: pointer;
+}
+.vm .vm-mark {
+  fill: var(--vm-ink);
+  stroke: none;
+  font: 600 7px ui-monospace, Menlo, Consolas, monospace;
+  letter-spacing: 0.04em;
+  pointer-events: none;
+}
+.vm .hi .vm-mark {
+  fill: var(--vm-hi);
+}
+.vm [role="button"]:focus-visible {
+  outline: none;
+}
+.vm [role="button"]:focus-visible > g > rect,
+.vm .vm-coin:focus-visible .vm-coin-face circle:first-child,
+.vm [role="button"]:focus-visible > rect.s,
+.vm [role="button"]:focus-visible > path.s {
+  stroke: var(--vm-hi);
+  stroke-width: 2.4;
+}
+.vm-dim {
+  color: var(--vm-dim-text);
+}
+.vm-sound {
+  border-color: var(--vm-dim);
+  color: var(--vm-dim-text);
+}

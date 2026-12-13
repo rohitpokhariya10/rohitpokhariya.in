@@ -8,21 +8,43 @@ test.describe("experiments", () => {
     await expect(page.getByRole("link", { name: /Vending Machine/ })).toHaveAttribute("href", "/experiments/vending-machine");
   });
 
-  test("vending machine dispenses a skill tile and resets", async ({ page }) => {
+  test("vending machine: coin, keypad, dispense, take and reset", async ({ page }) => {
     await page.goto("/experiments/vending-machine");
     await hydrated(page);
-    await page.getByRole("button", { name: /^React\.js\s*A1$/ }).click();
-    await expect(page.getByRole("status")).toHaveText("Insert a coin first.");
-    await page.getByRole("button", { name: "Insert coin" }).click();
-    const keypad = page.getByRole("group", { name: "Keypad" });
-    await keypad.getByRole("button", { name: "C" }).click();
-    await keypad.getByRole("button", { name: "2" }).click();
-    const take = page.getByRole("button", { name: "Take PostgreSQL" });
-    await expect(take).toBeVisible();
+    const status = page.locator(".vm p[aria-live=polite]");
+    await expect(status).toHaveText("Insert a coin");
+    // pressing a key without credit is refused
+    await page.getByRole("button", { name: "A1: React.js" }).click();
+    await expect(status).toHaveText("Insert a coin first");
+    // drag the coin into the slot
+    const coin = page.getByRole("button", { name: /^Coin\./ });
+    const from = (await coin.boundingBox())!;
+    const slot = (await page.locator(".vm-slot").boundingBox())!;
+    await page.mouse.move(from.x + from.width / 2, from.y + from.height / 2);
+    await page.mouse.down();
+    await page.mouse.move(slot.x + slot.width / 2, slot.y + slot.height / 2, { steps: 12 });
+    await page.mouse.up();
+    await expect(status).toHaveText("Choose");
+    await page.getByRole("button", { name: "C2: PostgreSQL" }).click();
+    await expect(status).toHaveText("Dispensing PostgreSQL");
+    const take = page.getByRole("button", { name: "Take PostgreSQL from the tray" });
+    await expect(take).toBeVisible({ timeout: 6000 });
+    await expect(status).toHaveText("Take PostgreSQL from the tray");
     await take.click();
-    await expect(page.getByText("Collected (1)")).toBeVisible();
-    await page.getByRole("button", { name: "Reset machine" }).click();
-    await expect(page.getByText("Collected (0)")).toBeVisible();
+    await expect(page.getByText("Collected (1): PostgreSQL")).toBeVisible();
+    // keyboard: C inserts the coin, 1 picks React.js, T takes it
+    await page.locator(".vm").focus();
+    await page.keyboard.press("c");
+    await expect(status).toHaveText("Choose");
+    await page.keyboard.press("1");
+    await expect(page.getByRole("button", { name: "Take React.js from the tray" })).toBeVisible({ timeout: 6000 });
+    await page.keyboard.press("t");
+    await expect(page.getByText("Collected (2): PostgreSQL, React.js")).toBeVisible();
+    // sound stays off until asked; reset restocks and clears the tally
+    await expect(page.getByRole("button", { name: "sound off" })).toHaveAttribute("aria-pressed", "false");
+    await page.getByRole("button", { name: "reset machine" }).click();
+    await expect(page.getByText(/Collected/)).toHaveCount(0);
+    await expect(status).toHaveText("Insert a coin");
   });
 
   test("year complete computes progress from the date", async ({ page }) => {
