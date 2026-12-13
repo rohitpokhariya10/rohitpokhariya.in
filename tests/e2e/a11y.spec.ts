@@ -1,7 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { test, expect, hydrated } from "./fixtures";
 
-const paths = ["/", "/projects", "/projects/bidarena", "/experience", "/contact", "/experiments", "/experiments/vending-machine", "/experiments/rohit-type-motion", "/experiments/year-complete", "/does-not-exist"];
+const paths = ["/", "/projects", "/projects/bidarena", "/experience", "/contact", "/experiments", "/experiments/vending-machine", "/experiments/rohit-type-motion", "/experiments/404", "/experiments/crowd", "/experiments/year-complete", "/does-not-exist"];
 
 for (const theme of ["light", "dark"] as const) {
   test.describe(`axe (${theme})`, () => {
