@@ -79,7 +79,7 @@ export function ProjectsBrowser({ items }: { items: CardItem[] }) {
           )}
         </div>
       </div>
-      <p className="mb-4 font-mono text-[11px] text-soft-label" role="status" aria-live="polite">
+      <p className="sr-only" role="status" aria-live="polite">
         {resultsLabel(shown.length, tab, query)}
       </p>
       {shown.length ? (
