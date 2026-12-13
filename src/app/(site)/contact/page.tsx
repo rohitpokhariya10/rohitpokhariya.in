@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import { pageOpenGraph } from "@/lib/site";
-import { FileText, Mail } from "lucide-react";
+import { Mail } from "lucide-react";
 import { profile } from "@/data/portfolio";
 import { PageFrame } from "@/components/layout/PageFrame";
 import { SectionBand } from "@/components/layout/SectionBand";
-import { GitHubIcon, LeetCodeIcon, LinkedInIcon } from "@/components/icons/Brand";
 import { ContactForm } from "@/components/interactive/ContactForm";
 import { CopyEmail } from "@/components/interactive/CopyEmail";
 import { IndiaClock } from "@/components/interactive/IndiaClock";
+import { SocialPills } from "@/components/interactive/SocialPills";
 import { JsonLd } from "@/components/layout/JsonLd";
 import { breadcrumbSchema } from "@/lib/schema";
 
@@ -17,14 +17,6 @@ export const metadata: Metadata = {
   alternates: { canonical: "/contact" },
   openGraph: pageOpenGraph("/contact", "Contact | Rohit Singh Pokhariya"),
 };
-
-const socials = [
-  { label: "GitHub", href: profile.github.url, Icon: GitHubIcon },
-  { label: "LinkedIn", href: profile.linkedin.url, Icon: LinkedInIcon },
-  { label: "LeetCode", href: profile.leetcode.url, Icon: LeetCodeIcon },
-  { label: "Mail", href: `mailto:${profile.email}`, Icon: Mail },
-  { label: "Resume", href: profile.resumePath, Icon: FileText },
-];
 
 export default function ContactPage() {
   return (
@@ -44,27 +36,10 @@ export default function ContactPage() {
               </a>
               <CopyEmail email={profile.email} />
             </div>
-            <ul className="flex flex-wrap gap-3">
-              {socials.map(({ label, href, Icon }) => {
-                const external = href.startsWith("http");
-                return (
-                  <li key={label}>
-                    <a
-                      href={href}
-                      {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                      className="inline-flex items-center gap-2 rounded-full border border-line bg-chip px-4 py-2 font-mono text-[12px] text-muted transition-colors hover:border-soft hover:text-fg"
-                    >
-                      <Icon className="size-4" aria-hidden="true" />
-                      {label}
-                      {external && <span className="sr-only">(opens in a new tab)</span>}
-                    </a>
-                  </li>
-                );
-              })}
-            </ul>
+            <SocialPills />
           </div>
         </div>
-        <div className="border-t border-line p-6 md:p-8">
+        <div className="border border-line p-6 md:p-8">
           <h2 className="mb-6 font-serif text-2xl font-normal text-fg">Send a Message</h2>
           <ContactForm />
         </div>
