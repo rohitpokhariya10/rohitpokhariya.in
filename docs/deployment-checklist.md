@@ -2,6 +2,8 @@
 
 Nothing here has been run. Deploying, changing DNS and submitting to Search Console each need Rohit's explicit go-ahead.
 
+> **Current state (checked 2026-12-14):** the GitHub repository is already connected to a Vercel project, and **every push to `main` redeploys `https://www.rohitpokhariya.in`**. That deployment has no `SITE_ENV=production`, so it is `noindex` with an empty sitemap. Vercel makes `www` primary (the apex 308s to `www`), and Cloudflare sits in front of `www` serving its own managed robots.txt. To stop pushes from deploying before launch, set an Ignored Build Step in Vercel (Project → Settings → Git) or pause the Git integration.
+
 ## 1. Project setup
 
 - [ ] Import `rohitpokhariya10/rohitpokhariya.in` into Vercel with the Next.js preset, production branch `main`.
@@ -46,6 +48,7 @@ On the preview URL:
 - [ ] Add redirects only for old URLs that have a real equivalent here (for example an old `/projects/<slug>`). Never redirect everything to the home page.
 - [ ] Review the DNS records Vercel asks for (apex `A`, `www` `CNAME`). Lower the TTL a day before the switch. Leave MX and TXT records untouched so email keeps working.
 - [ ] Choose `rohitpokhariya.in` (apex) as the primary domain and redirect `www` to it.
+- [ ] Cloudflare: decide whether to keep its managed robots.txt (it blocks AI training crawlers and replaces this app's robots.txt). If it stays, confirm the served file still lists `Sitemap: https://rohitpokhariya.in/sitemap.xml`.
 
 ## 6. After launch (manual, needs permission)
 
