@@ -3,6 +3,7 @@ import { Instrument_Serif, Inter, JetBrains_Mono } from "next/font/google";
 import { profile } from "@/data/portfolio";
 import { isIndexable, SITE_ORIGIN } from "@/lib/site";
 import { themeBootScript } from "@/components/interactive/theme";
+import { revealBootScript } from "@/lib/reveal-boot";
 import "./globals.css";
 
 const serif = Instrument_Serif({ weight: "400", style: ["normal", "italic"], subsets: ["latin"], variable: "--font-instrument", display: "swap" });
@@ -41,7 +42,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeBootScript }} />
       </head>
-      <body className="font-sans antialiased">{children}</body>
+      <body className="font-sans antialiased">
+        {children}
+        <script dangerouslySetInnerHTML={{ __html: revealBootScript }} />
+      </body>
     </html>
   );
 }

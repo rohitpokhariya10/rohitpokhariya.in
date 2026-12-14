@@ -13,6 +13,7 @@ export function Experience({ level = 2, id = "experience" }: { level?: 1 | 2; id
             <li
               key={job.company}
               data-reveal
+              suppressHydrationWarning
               style={{ "--reveal-delay": `${i * 50}ms` } as React.CSSProperties}
               className={`px-6 py-6 transition-colors duration-200 hover:bg-hover sm:px-8 ${i > 0 ? "border-t border-line" : ""}`}
             >

@@ -160,6 +160,10 @@ html {
   opacity: 1;
   transform: none;
 }
+/* already in view at first paint (see src/lib/reveal-boot.ts): no fade */
+.js [data-reveal].reveal-instant {
+  transition: none;
+}
 
 /* rotating role line */
 @keyframes role-in {

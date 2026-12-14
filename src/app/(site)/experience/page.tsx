@@ -40,7 +40,7 @@ export default function ExperiencePage() {
         <PageFrame className="px-6 py-6 sm:px-8">
           <ul className="space-y-3 text-[13.5px] leading-relaxed text-muted">
             {achievements.map((a) => (
-              <li key={a.text} className="flex items-start gap-2" data-reveal>
+              <li key={a.text} className="flex items-start gap-2" data-reveal suppressHydrationWarning>
                 <span aria-hidden="true" className="mt-0.5 text-soft">•</span>
                 <span>
                   {a.text}{" "}

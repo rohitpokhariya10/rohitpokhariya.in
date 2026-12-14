@@ -14,6 +14,7 @@ export function About() {
           <div
             key={i}
             data-reveal
+            suppressHydrationWarning
             style={{ "--reveal-delay": `${i * 100}ms` } as React.CSSProperties}
             className="flex gap-2 pr-6 text-[14.5px] leading-relaxed text-muted"
           >
