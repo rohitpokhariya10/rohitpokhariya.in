@@ -55,9 +55,10 @@ export function Crowd() {
 
   return (
     <div className={`${nunito.className} flex h-[100dvh] min-h-0 w-full flex-col overflow-hidden bg-white text-[#2b2a28]`}>
-      <header className="flex-none px-3 pb-[clamp(6px,1vw,10px)] pt-[clamp(12px,2.2vw,20px)] text-center sm:px-[18px]">
+      <header className="flex-none px-3 pb-[clamp(6px,1vw,10px)] pt-[clamp(12px,2.2vw,20px)] text-center max-[359px]:pt-[50px] sm:px-[18px]">
         <h1 className="m-0 text-[15px] font-bold tracking-[0.2px]">The crowd</h1>
-        <p className="mx-auto mt-0.5 max-w-[640px] text-[clamp(11px,1.5vw,12.5px)] text-[#75716a]">
+        {/* The fixed "Experiments" pill sits top-left. Below 900px this centred line starts beneath it; below 360px the whole header does. */}
+        <p className="mx-auto mt-0.5 max-w-[640px] text-[clamp(11px,1.5vw,12.5px)] text-[#75716a] min-[360px]:max-[899px]:mt-4">
           Pick a shape and watch everyone find their place. Drive the car through them to scatter.
         </p>
       </header>
