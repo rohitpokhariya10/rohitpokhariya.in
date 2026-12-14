@@ -168,6 +168,7 @@ The following desktop anchors were observed around 1363×936. Use CSS layout, ne
 
 - Remote: `origin` → https://github.com/rohitpokhariya10/rohitpokhariya.in.git, branch `main`. This repository already exists. Never create another remote repository.
 - Standing permission: commit and push to `origin/main` after every completed feature or fix. This overrides the "do not push" line in §7 for this repository only. Deploying to Vercel, changing DNS and Search Console submissions still need explicit permission.
+- Pushing to `main` also redeploys `www.rohitpokhariya.in`: the repository is connected to Vercel's Git integration (observed 2026-12-14). That deployment has no `SITE_ENV=production`, so it stays `noindex`. Push only verified work, and never change Vercel, DNS or Cloudflare settings without permission.
 - Use Conventional Commits (`feat(scope): …`, `fix(scope): …`, `test: …`, `docs: …`, `chore: …`, `perf: …`, `refactor: …`). Keep each commit to one logical change.
 - Never force push, never rewrite published history and never skip hooks. After every push, verify it: `git status -sb` shows no ahead/behind, and `git ls-remote origin main` matches `git rev-parse HEAD`.
 - Before committing, run `npm run lint`, `npm run typecheck` and `npm test`. Run `npm run test:e2e` when behaviour changes.
