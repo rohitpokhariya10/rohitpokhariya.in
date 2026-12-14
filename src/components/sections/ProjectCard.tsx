@@ -24,7 +24,6 @@ export function ProjectCard({ project: p }: { project: Project }) {
             <div className="absolute left-7 top-2.5 flex items-center gap-1 text-[8px] font-semibold">
               <span className="size-1.5 animate-pulse rounded-full bg-rose-500" /> REC
             </div>
-            <div className="absolute right-7 top-2.5 text-[8px] font-semibold">ISO 400</div>
             <div className="absolute bottom-2.5 left-7 text-[8px]">{p.slug.toUpperCase()}.RAW</div>
             <div className="absolute left-1/2 top-1/2 size-4 -translate-x-1/2 -translate-y-1/2">
               <span className="absolute left-1/2 top-0 h-full w-px bg-white/70" />

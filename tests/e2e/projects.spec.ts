@@ -16,6 +16,15 @@ test.describe("projects", () => {
     await expect(section.getByRole("article")).toHaveCount(2);
   });
 
+  test("card hover shows the camera frame without an ISO label", async ({ page }) => {
+    await page.goto("/#projects");
+    await hydrated(page);
+    const card = page.locator("#projects").getByRole("article").first();
+    await card.hover();
+    await expect(card.getByText("REC")).toBeVisible();
+    await expect(card.getByText(/ISO\s*\d+/)).toHaveCount(0);
+  });
+
   test("source and demo links are independent and safe", async ({ page }) => {
     await page.goto("/");
     const demo = page.getByRole("link", { name: "BidArena live demo (opens in a new tab)" }).first();
