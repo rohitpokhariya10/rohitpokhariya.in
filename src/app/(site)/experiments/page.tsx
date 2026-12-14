@@ -12,7 +12,7 @@ import { breadcrumbSchema } from "@/lib/schema";
 export const metadata: Metadata = {
   title: "Experiments",
   description:
-    "Interactive UI experiments by Rohit Singh Pokhariya: a swinging memory box, a skill vending machine, a draggable 404 sign, kinetic type, a particle crowd and a year tracker.",
+    "Interactive UI experiments by Rohit Singh Pokhariya: a memory box, a skill vending machine, a draggable 404 sign, kinetic type, a crowd and a year tracker.",
   alternates: { canonical: "/experiments" },
   openGraph: pageOpenGraph("/experiments", "Experiments | Rohit Singh Pokhariya"),
 };

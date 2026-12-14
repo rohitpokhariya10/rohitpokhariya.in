@@ -5,8 +5,13 @@ import { hasLiveDemo } from "@/lib/projects";
 import { GitHubIcon } from "@/components/icons/Brand";
 import { ProjectPreview } from "./ProjectPreview";
 
-export function ProjectCard({ project: p }: { project: Project }) {
+/**
+ * `headingLevel` follows the page outline: h3 under a home section's h2, h2 directly under the /projects h1.
+ * `eager` turns off lazy loading for a preview that sits above the fold.
+ */
+export function ProjectCard({ project: p, headingLevel = 3, eager = false }: { project: Project; headingLevel?: 2 | 3; eager?: boolean }) {
   const live = hasLiveDemo(p);
+  const Heading = headingLevel === 2 ? "h2" : "h3";
   return (
     <article
       className="group relative flex h-full flex-col justify-between rounded-xl border border-line bg-card p-5 shadow-sm transition-all duration-300 focus-within:-translate-y-1 focus-within:border-soft focus-within:shadow-md hover:-translate-y-1 hover:border-soft hover:shadow-md"
@@ -48,16 +53,16 @@ export function ProjectCard({ project: p }: { project: Project }) {
               </span>
             )}
           </div>
-          <ProjectPreview project={p} />
+          <ProjectPreview project={p} eager={eager} />
         </div>
 
         <div className="flex items-start justify-between gap-2">
-          <h3 className="text-[16px] font-semibold leading-6 tracking-wide text-fg">
+          <Heading className="text-[16px] font-semibold leading-6 tracking-wide text-fg">
             <Link href={`/projects/${p.slug}`} scroll={false} className="outline-none after:absolute after:inset-0 after:rounded-xl after:content-[''] focus-visible:after:outline focus-visible:after:outline-2 focus-visible:after:outline-fg">
               {p.title}
               <span className="sr-only">: {p.subtitle}, view details</span>
             </Link>
-          </h3>
+          </Heading>
           <span className="shrink-0 font-mono text-xs leading-6 text-soft-label">{p.year}</span>
         </div>
         <p className="mt-2 line-clamp-4 text-[13px] leading-[21px] text-muted">{p.card}</p>

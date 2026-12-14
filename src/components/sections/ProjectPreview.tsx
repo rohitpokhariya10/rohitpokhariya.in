@@ -27,7 +27,7 @@ export function StudyNotionSchematic({ compact = false }: { compact?: boolean })
   );
 }
 
-export function ProjectPreview({ project }: { project: Project }) {
+export function ProjectPreview({ project, eager = false }: { project: Project; eager?: boolean }) {
   if (project.image) {
     return (
       <div className="pointer-events-none absolute -bottom-3 -right-6 h-32 w-56 overflow-hidden rounded-lg border-4 border-bg/40 shadow-xl transition-all duration-300 group-focus-within:-bottom-1 group-focus-within:-right-4 group-hover:-bottom-1 group-hover:-right-4 sm:-bottom-5 sm:-right-12 sm:h-40 sm:w-72 sm:group-focus-within:-bottom-2 sm:group-focus-within:-right-9 sm:group-hover:-bottom-2 sm:group-hover:-right-9">
@@ -37,6 +37,7 @@ export function ProjectPreview({ project }: { project: Project }) {
           width={project.image.width}
           height={project.image.height}
           sizes="288px"
+          loading={eager ? "eager" : "lazy"}
           className="h-full w-full object-cover object-top"
         />
       </div>

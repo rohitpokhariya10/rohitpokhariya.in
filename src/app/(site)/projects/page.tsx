@@ -24,13 +24,13 @@ export default function ProjectsPage() {
       <SectionBand title="Projects" level={1} />
       <PageFrame className="px-6 py-6 sm:px-8">
         <p className="mb-6 max-w-xl text-[14px] leading-relaxed text-muted">
-          Two full stack builds from Rohit’s résumé. Search by name, description or technology, or open a project for the problem it solves, how it is built and the evidence behind it. Experience and education are on the{" "}
+          Two full stack builds from Rohit Singh Pokhariya’s résumé. Search by name, description or technology, or open a project for the problem it solves, how it is built and the evidence behind it. Experience and education are on the{" "}
           <Link href="/experience" className="text-fg underline underline-offset-4">
             experience page
           </Link>
           .
         </p>
-        <ProjectsBrowser items={projects.map((p) => ({ slug: p.slug, categories: p.categories, node: <ProjectCard project={p} /> }))} />
+        <ProjectsBrowser items={projects.map((p, i) => ({ slug: p.slug, categories: p.categories, node: <ProjectCard project={p} headingLevel={2} eager={i === 0} /> }))} />
       </PageFrame>
     </>
   );
