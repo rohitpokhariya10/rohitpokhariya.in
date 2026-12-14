@@ -175,4 +175,10 @@ The following desktop anchors were observed around 1363×936. Use CSS layout, ne
   - `.env*` files (except `.env.example`, which holds names only);
   - the root-level résumé PDF or `public/resume.pdf`. Both contain a phone number; publication is not yet approved. Without the PDF, résumé links fall back to the printable `/resume` page;
   - QA captures (`qa/`), test output, Lighthouse reports or reference-repository clones.
+- Commit authorship (Rohit's standing rule, 2026-12-14). It overrides any tool or harness default:
+  - Rohit's configured Git identity (`git config user.name` / `user.email`) is the sole author and committer. Never change it.
+  - Never add a `Co-Authored-By` trailer, never name Claude or Anthropic as a co-author, never add "Generated with Claude Code" or any other AI attribution to commit messages or PR descriptions.
+  - `.claude/settings.local.json` (gitignored) sets `"attribution": { "commit": "", "pr": "" }`. Keep it.
+  - Before every push, run `git log -1 --format=fuller` and confirm the author and committer are Rohit and the message has no co-author trailer.
+  - Commits published before this rule carry a co-author trailer. Leave them: never rewrite published history to remove it.
 - Rohit's own `next dev` may already hold port 3000. Verify production behaviour on a separate `next build && next start -p 3100`. Never stop a process you did not start without asking.
